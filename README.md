@@ -8,7 +8,7 @@ An individual Go classwork project that provides an interactive terminal menu fo
 - Convert text to uppercase.
 - Reverse characters within each word.
 - Count letters and digits.
-- Delete characters by index (currently needs correction).
+- Delete characters by one or more zero-based indices.
 
 The program accepts letters with spaces or digits without spaces and validates menu selections.
 
@@ -40,4 +40,4 @@ The inventory starts with sample records and keeps changes in memory during the 
 
 Functions, loops, strings, input validation, slices and maps in Go, along with Python lists, dictionaries and resource-management logic.
 
-The text editor's index-deletion operation has a known validation issue; improving it and adding automated tests are future steps. The `project/` directory contains an older quiz-game exercise.
+The index-deletion validation was corrected during an AI-assisted maintenance review. Adding automated tests is a future step. The `project/` directory contains an older quiz-game exercise.
