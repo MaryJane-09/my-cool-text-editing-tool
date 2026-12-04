@@ -194,56 +194,28 @@ func main() {
 					parts := strings.Fields(input)
 
 					var indices []int
-
+					seen := make(map[int]bool)
 					hasError := false
 
 					for _, p := range parts {
 						num, err := strconv.Atoi(p)
-						if err != nil {
-							fmt.Println(style("INDEX SHOULD BE AN INTEGER. NO SPACES ALLOWED BETWEEN THEM", "\033[1;31m"))
-							fmt.Println(style("TRY AGAIN", "\033[1;31m"))
+						if err != nil || num < 0 || num >= len(word) {
+							fmt.Printf("Invalid index %q. Enter an integer from 0 to %d.\n", p, len(word)-1)
 							hasError = true
 							break
-
 						}
-
-						// if num < 0 || num >= len(word) {
-						// 	fmt.Printf(style("ERROR!! THE INDEX %d IS OUT OF RANGE IT MUST BE BETWEEN 0 AND %d\n", "\033[1;31m"), num, len(word)-1)
-						// 	fmt.Println(style("TRY AGAIN", "\033[1;31m"))
-						// 	hasError = true
-						// 	break
-						// }
+						if seen[num] {
+							continue
+						}
+						seen[num] = true
 						indices = append(indices, num)
 					}
 
-					anything := ""
-
-					for i := 0; i < len(indices)-1; i++ {
-						if indices[i] < 0 || indices[i] >= len(word) {
-							anything += strconv.Itoa(indices[i]) + ", "
-							// if i != len(indices)-1 {
-							// 	anything += ", "
-							// }else if i >= len(indices)-1 {
-							// 	anything += "and "
-							// }
-						}
-					}
-						anything += "and " + strconv.Itoa(indices[len(indices)-1])
-					if len(anything) > 0 {
-						fmt.Printf(style("ERROR!! THE INDEX "+anything+" IS OUT OF RANGE IT MUST BE BETWEEN 0 AND %d\n", "\033[1;31m"), len(word)-1)
-						fmt.Println(style("TRY AGAIN", "\033[1;31m"))
-						fmt.Println()
-						continue
-
-					}
-
 					if hasError {
-						fmt.Println()
 						continue
 					}
-
 					if len(indices) == 0 {
-						fmt.Println(style("NO VALID INDICES PROVIDED", "\033[1;31m"))
+						fmt.Println("Enter at least one index.")
 						continue
 					}
 
